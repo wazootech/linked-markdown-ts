@@ -6,7 +6,7 @@
   <title>Linked Markdown — TypeScript Library</title>
   <meta name="description" content="TypeScript library for extracting structured YAML, JSON, and TOML frontmatter and RDF data from Linked Markdown documents.">
   <meta property="og:title" content="Linked Markdown">
-  <meta property="og:description" content="TypeScript implementation of Linked Markdown — extract structured frontmatter and RDF data. Published on JSR.">
+  <meta property="og:description" content="TypeScript implementation of Linked Markdown — extract structured frontmatter and RDF data. Published on npm.">
   <meta property="og:url" content="https://linked-markdown.js.org">
   <meta property="og:image" content="https://linked-markdown.js.org/artwork.png">
   <meta name="theme-color" content="#0c0e14">
@@ -469,8 +469,8 @@
           <span>Linked Markdown</span>
         </a>
         <div class="nav-links">
-          <a href="https://jsr.io/@wazoo/linked-markdown" class="nav-link" target="_blank" rel="noopener">
-            <span>📦</span> JSR Package
+          <a href="https://www.npmjs.com/package/@wazootech/linked-markdown" class="nav-link" target="_blank" rel="noopener">
+            <span>📦</span> npm Package
           </a>
           <a href="https://github.com/wazootech/linked-markdown-ts" class="nav-link" target="_blank" rel="noopener">
             <span>💻</span> GitHub
@@ -482,11 +482,8 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="hero-badge-container">
-        <a href="https://jsr.io/@wazoo/linked-markdown" target="_blank" class="badge-item">
-          <img src="https://jsr.io/badges/@wazoo/linked-markdown" alt="JSR Version">
-        </a>
-        <a href="https://jsr.io/@wazoo/linked-markdown/score" target="_blank" class="badge-item">
-          <img src="https://jsr.io/badges/@wazoo/linked-markdown/score" alt="JSR Score">
+        <a href="https://www.npmjs.com/package/@wazootech/linked-markdown" target="_blank" class="badge-item">
+          <img src="https://img.shields.io/npm/v/%40wazootech%2Flinked-markdown" alt="npm version">
         </a>
         <a href="https://github.com/wazootech/linked-markdown-ts/blob/main/LICENSE" target="_blank" class="badge-item">
           <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License">
@@ -507,7 +504,7 @@
           <button class="tab-btn" onclick="switchInstall('pnpm')">pnpm</button>
         </div>
         <div class="install-cmd-container">
-          <span class="install-cmd" id="installCmd">deno add linked-markdown@jsr:@wazoo/linked-markdown</span>
+          <span class="install-cmd" id="installCmd">deno add npm:@wazootech/linked-markdown</span>
           <button class="copy-btn" onclick="copyInstallCmd()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             Copy
@@ -526,7 +523,7 @@
           <span>TypeScript API Example</span>
           <button class="copy-btn" onclick="copyCodeSnippet()">Copy Code</button>
         </div>
-        <pre class="code-block" id="apiCode"><span class="kw">import</span> { extract, LinkedMarkdownError } <span class="kw">from</span> <span class="str">"@wazoo/linked-markdown"</span>;
+        <pre class="code-block" id="apiCode"><span class="kw">import</span> { extract, LinkedMarkdownError } <span class="kw">from</span> <span class="str">"@wazootech/linked-markdown"</span>;
 
 <span class="kw">const</span> markdown = <span class="str">`---
 @id: "https://example.org/note/1"
@@ -618,7 +615,7 @@ console.<span class="fn">log</span>(body);              <span class="cmt">// => 
     <!-- Footer -->
     <footer>
       <p>
-        Published on <a href="https://jsr.io/@wazoo/linked-markdown" target="_blank">JSR</a> &middot; 
+        Published on <a href="https://www.npmjs.com/package/@wazootech/linked-markdown" target="_blank">npm</a> &middot; 
         Source on <a href="https://github.com/wazootech/linked-markdown-ts" target="_blank">GitHub</a> &middot; 
         MIT License
       </p>
@@ -631,10 +628,10 @@ console.<span class="fn">log</span>(body);              <span class="cmt">// => 
   <!-- Interactive Script -->
   <script>
     const installCmds = {
-      deno: 'deno add linked-markdown@jsr:@wazoo/linked-markdown',
-      npm: 'npx jsr add @wazoo/linked-markdown',
-      bun: 'bunx jsr add @wazoo/linked-markdown',
-      pnpm: 'pnpm dlx jsr add @wazoo/linked-markdown'
+      deno: 'deno add npm:@wazootech/linked-markdown',
+      npm: 'npm install @wazootech/linked-markdown',
+      bun: 'bun add @wazootech/linked-markdown',
+      pnpm: 'pnpm add @wazootech/linked-markdown'
     };
 
     function switchInstall(pkg) {
@@ -651,7 +648,7 @@ console.<span class="fn">log</span>(body);              <span class="cmt">// => 
     }
 
     function copyCodeSnippet() {
-      const code = `import { extract, LinkedMarkdownError } from "@wazoo/linked-markdown";\n\nconst { attrs, frontMatter, body } = extract(markdown);`;
+      const code = `import { extract, LinkedMarkdownError } from "@wazootech/linked-markdown";\n\nconst { attrs, frontMatter, body } = extract(markdown);`;
       navigator.clipboard.writeText(code);
       showToast('Code snippet copied!');
     }
