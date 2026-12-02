@@ -29,7 +29,7 @@ package also runs on Node.js, Deno and in browsers.
 - Run `bun run ci` for the whole local gate: `bun fmt --check`, Oxlint, `bun
 check`, and the tests.
 - Keep exported API changes reflected in README examples.
-- Pushing a `v*` tag publishes to npm (`publish.yml`); see
+- Merging a new `version` in `package.json` publishes it to npm (`publish.yml`); see
   [Releases](README.md#releases). Never run `npm publish` by hand.
 
 ## Code health

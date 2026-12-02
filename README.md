@@ -129,21 +129,13 @@ repository as a git submodule.
 
 ## Releases
 
-Merging to `main` publishes nothing. To publish a version:
+To publish a version, bump `version` in `package.json` in a pull request (a
+patch, unless the change breaks callers) and merge it. There is no tag or GitHub
+release to create. A merge that doesn't change the version publishes nothing.
 
-1. Bump `version` in `package.json` in a pull request (a patch, unless the
-   change breaks callers) and merge it.
-2. Tag that commit on `main` with `v<version>` and push the tag:
-
-   ```sh
-   git tag v0.1.1 origin/main
-   git push origin v0.1.1
-   ```
-
-That runs the Publish workflow. It stops if the tag and `package.json` disagree.
-Otherwise it runs the tests, checks the packed file on Node.js, Bun and Deno, and
-publishes that same file to npm. A version with a suffix, such as `0.2.0-rc.0`,
-goes to the `next` tag instead of `latest`.
+The Publish workflow runs the tests, checks the packed file on Node.js, Bun and
+Deno, and publishes that same file. A version with a suffix, such as
+`0.2.0-rc.0`, goes to the `next` tag instead of `latest`.
 
 npm accepts the publish because this repository's `publish.yml` is the package's
 trusted publisher, so there is no npm token to store or rotate. After publishing,
