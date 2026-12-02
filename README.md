@@ -5,13 +5,13 @@
   <br /><br />
   <em>TypeScript implementation of Linked Markdown.</em>
   <br /><br />
-  <a href="https://jsr.io/@wazoo/linked-markdown"><img src="https://jsr.io/badges/@wazoo/linked-markdown" alt="JSR" /></a>
-  <a href="https://jsr.io/@wazoo/linked-markdown/score"><img src="https://jsr.io/badges/@wazoo/linked-markdown/score" alt="JSR Score" /></a>
+  <a href="https://www.npmjs.com/package/@wazootech/linked-markdown"><img src="https://img.shields.io/npm/v/%40wazootech%2Flinked-markdown" alt="npm" /></a>
   <a href="https://github.com/wazootech/linked-markdown-ts"><img src="https://img.shields.io/badge/GitHub-black?logo=github" alt="GitHub" /></a>
   <a href="https://deepwiki.com/wazootech/linked-markdown-ts"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki" /></a>
 </p>
 
-TypeScript implementation of Linked Markdown, published through JSR.
+Reads the YAML, JSON or TOML front matter of a Markdown document as JSON-LD. The
+package has no dependencies, and works on Node.js, Bun, Deno and in browsers.
 
 See the
 [wazootech/linked-markdown](https://github.com/wazootech/linked-markdown)
@@ -20,71 +20,41 @@ documentation.
 
 ## Install
 
-### Package managers
-
-Run the command for your package manager.
-
 ```sh
-# Deno
-deno add jsr:@wazoo/linked-markdown
-
-# bun
-bunx jsr add @wazoo/linked-markdown
-
-# npm
-npx jsr add @wazoo/linked-markdown
-
-# pnpm
-pnpm add jsr:@wazoo/linked-markdown
-
-# yarn
-yarn add jsr:@wazoo/linked-markdown
+npm install @wazootech/linked-markdown     # Node.js 22 or newer
+bun add @wazootech/linked-markdown         # Bun
+deno add npm:@wazootech/linked-markdown    # Deno
 ```
 
-For older pnpm or Yarn versions, run `npx jsr add @wazoo/linked-markdown` from
-your project. The JSR CLI detects your package manager from its lockfile.
+Deno waits a day before it installs a new release. To get one sooner, add
+`--minimum-dependency-age=0` to the command.
 
-Then import from the package name.
+Version 0.1.0 was published on JSR as `@wazoo/linked-markdown`. The exports are
+the same. One result changed: a document that is only an opening marker, such as
+`+++`, now throws `LMD_INVALID_FRONTMATTER` instead of `LMD_NO_FRONTMATTER`.
 
-```ts
-import { extract } from "@wazoo/linked-markdown";
-```
+### In a browser, without a build step
 
-### CDN (browser / no build step)
-
-[esm.sh](https://esm.sh) serves the JSR package as a ready-to-import ES module.
-
-```js
-import { extract } from "https://esm.sh/jsr/@wazoo/linked-markdown@0.1.0";
-```
-
-An import map lets browser modules import from the package name.
+[esm.sh](https://esm.sh) serves the package as an ES module. An import map lets
+browser modules import it by name.
 
 ```html
 <script type="importmap">
   {
     "imports": {
-      "@wazoo/linked-markdown": "https://esm.sh/jsr/@wazoo/linked-markdown@0.1.0"
+      "@wazootech/linked-markdown": "https://esm.sh/@wazootech/linked-markdown@0.1.1"
     }
   }
 </script>
 <script type="module">
-  import { extract } from "@wazoo/linked-markdown";
+  import { extract } from "@wazootech/linked-markdown";
 </script>
-```
-
-The standalone ES2022 bundle pins the package version and build target in one
-cacheable URL.
-
-```js
-import { extract } from "https://esm.sh/@jsr/wazoo__linked-markdown@0.1.0/es2022/wazoo__linked-markdown.bundle.mjs";
 ```
 
 ## API
 
 ```ts
-import { extract } from "@wazoo/linked-markdown";
-import { LinkedMarkdownError } from "@wazoo/linked-markdown";
+import { extract, LinkedMarkdownError } from "@wazootech/linked-markdown";
 
 const result = extract(markdown);
 // => { attrs: { "@id": "...", "@type": "...", ... }, frontMatter: "...", body: "..." }
@@ -140,8 +110,12 @@ const quads = await jsonld.toRDF(result.attrs);
 git submodule update --init --recursive
 bun install
 
-# Format, lint, type check, manifest check and tests (what CI runs)
+# Format, lint, type check and tests (what CI runs)
 bun run ci
+
+# Build the npm package, install it in an empty project, and use it on Node.js,
+# Bun and Deno, which must all be on your PATH (CI runs this too)
+bun run build && bun run check:package
 
 # Run all tests
 bun test
@@ -153,11 +127,27 @@ bun test test/conformance_test.ts
 The conformance suite is consumed from the `wazootech/linked-markdown` spec
 repository as a git submodule.
 
+## Releases
+
+To publish a version, bump `version` in `package.json` in a pull request (a
+patch, unless the change breaks callers) and merge it. There is no tag or GitHub
+release to create. A merge that doesn't change the version publishes nothing.
+
+The Publish workflow runs the tests, checks the packed file on Node.js, Bun and
+Deno, and publishes that same file. A version with a suffix, such as
+`0.2.0-rc.0`, goes to the `next` tag instead of `latest`.
+
+npm accepts the publish because this repository's `publish.yml` is the package's
+trusted publisher, so there is no npm token to store or rotate. After publishing,
+a second job installs the new version from npm and checks it. If only that job
+fails, re-run it on its own.
+
 ## Shoulders
 
 This implementation stands on the shoulders of:
 
 - [`@std/front-matter`](https://jsr.io/@std/front-matter): front matter
-  extraction for JSON, YAML, and TOML formats
+  extraction for JSON, YAML, and TOML formats. It is built into the package;
+  [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) has its license.
 - [`wazootech/linked-markdown`](https://github.com/wazootech/linked-markdown):
   the Linked Markdown specification and conformance suite
