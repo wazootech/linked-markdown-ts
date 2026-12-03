@@ -40,6 +40,12 @@ this repo's specifics:
 
 - Before pushing, run `bun run ci`; CI runs it on every pull request and push to
   `main`.
+- After writing tests, run `bun run mutation --mutate src/errors.ts` on the source
+  files they cover, one by one or with commas. Add `:10-40` to a path to check only
+  those lines. Stryker changes the code in small ways and lists each change that no
+  test noticed ("Survived"). Read that list: each one is a gap in the tests, or a
+  change that makes no difference. Don't write a test just to raise the score, and
+  don't run it in CI.
 - Oxlint (`.oxlintrc.json`, `--deny-warnings`) enforces `no-explicit-any` and
   `ban-ts-comment` (no `@ts-ignore`), and `tsconfig.json` sets `strict: true`.
   `bun fmt` is the formatter; `.prettierignore` lists what it skips.

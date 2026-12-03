@@ -45,11 +45,13 @@
     "test": "bun test",
     "build": "tsdown",
     "check:package": "bun scripts/check-package.ts",
+    "mutation": "stryker run",
     "ci": "bun run fmt:check && bun run lint && bun run check && bun run test"
   },
   "devDependencies": {
     "@rdfjs/types": "^2.0.0",
     "@std/front-matter": "npm:@jsr/std__front-matter@^1.0.9",
+    "@stryker-mutator/core": "10.1.1",
     "@types/node": "^22.10.0",
     "jsonld": "^9.0.0",
     "oxlint": "1.94.0",
