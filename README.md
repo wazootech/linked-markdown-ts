@@ -1,3 +1,9 @@
+> [!IMPORTANT]
+> Development moved to
+> [`typescript/` in wazootech/linked-markdown](https://github.com/wazootech/linked-markdown/tree/main/typescript).
+> Open issues and pull requests there. This repository only publishes the npm
+> package until [that moves too](https://github.com/wazootech/linked-markdown/issues/38).
+
 <p align="center">
   <a href="https://docs.wazoo.dev">
     <img src="https://wazoo.dev/assets/wazoo.svg" alt="Wazoo Worlds" width="120" />
